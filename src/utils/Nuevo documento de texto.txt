@@ -1,0 +1,168 @@
+/* ===============================
+  	Exportar
+================================ */
+
+
+
+
+export function finalizarYExportar(
+    factura,
+    productos,
+    efectivo
+){
+
+let filas = document.querySelectorAll("#tablaFactura3Body tr");
+
+if (filas.length === 0) {
+alert("No hay productos en la factura");
+return;
+}
+
+let numeroFactura = localStorage.getItem("numeroFactura") || 1;
+numeroFactura = parseInt(numeroFactura);
+
+let fecha = new Date();
+let fechaTexto = fecha.toLocaleDateString();
+let horaTexto = fecha.toLocaleTimeString();
+
+let subtotal = 0;
+let ivaTotal = 0;
+
+let totalCompraGeneral = 0;
+let totalVentaGeneral = 0;
+let gananciaTotal = 0;
+
+let productos = [];
+
+let texto = "";
+
+texto += "--------------------------------------------------\n";
+texto += `Factura No: ${numeroFactura}\n`;
+texto += `Fecha: ${fechaTexto}\n`;
+texto += `Hora: ${horaTexto}\n`;
+texto += "--------------------------------------------------\n\n";
+
+loadProductsFromStorage();
+
+// RECORRER PRODUCTOS
+filas.forEach(fila => {
+
+let celdas = fila.querySelectorAll("td");
+
+let idProducto = celdas[1].innerText;
+let producto = celdas[2].innerText;
+let cantidad = parseFloat(celdas[3].innerText);
+let precioVenta = parseFloat(celdas[4].innerText);
+let iva = parseFloat(celdas[5].innerText);
+let total = parseFloat(celdas[6].innerText);
+
+// BUSCAR PRECIO COMPRA EN INVENTARIO
+let productoInventario = products.find(p => p.id == idProducto);
+
+let precioCompra = productoInventario ? productoInventario.valorCompra : 0;
+
+let totalVentaProducto = precioVenta * cantidad;
+let totalCompraProducto = precioCompra * cantidad;
+let gananciaProducto = totalVentaProducto - totalCompraProducto;
+
+subtotal += totalVentaProducto;
+ivaTotal += (total - totalVentaProducto);
+
+totalCompraGeneral += totalCompraProducto;
+totalVentaGeneral += totalVentaProducto;
+gananciaTotal += gananciaProducto;
+
+texto += `Producto: ${producto}\n`;
+texto += `Cantidad vendida: ${cantidad}\n`;
+texto += `Precio unitario: $${precioVenta.toFixed(2)}\n`;
+texto += `IVA: ${iva}%\n`;
+texto += `Total: $${total.toFixed(2)}\n`;
+texto += "-----------------------------\n\n";
+
+// JSON
+productos.push({
+producto,
+id: idProducto,
+cantidad,
+precioVentaUnitario: precioVenta,
+precioCompraUnitario: precioCompra,
+totalVentaProducto,
+totalCompraProducto,
+gananciaProducto,
+iva,
+total
+});
+
+});
+
+let totalGeneral = subtotal + ivaTotal;
+
+let efectivo = parseFloat(document.getElementById("efectivoRecibido").value || 0);
+let cambio = efectivo - totalGeneral;
+
+texto += `Subtotal: ${subtotal.toFixed(2)}\n`;
+texto += `IVA: ${ivaTotal.toFixed(2)}\n`;
+texto += `Total: ${totalGeneral.toFixed(2)}\n\n`;
+
+texto += `Valor pagado: ${totalGeneral.toFixed(2)}\n`;
+texto += `Efectivo: ${efectivo}\n`;
+texto += `Cambio: ${cambio.toFixed(2)}\n\n`;
+
+texto += "--------------------------------------------------\n";
+texto += "Desarrollado por: Gabriel Alfonso Sánchez Álvarez\n";
+texto += "Contacto: gabrsanchez@outlook.es\n";
+texto += "Teshub Corporation\n";
+texto += "--------------------------------------------------\n";
+
+
+// EXPORTAR TXT
+let blob = new Blob([texto], { type: "text/plain" });
+
+let link = document.createElement("a");
+link.href = URL.createObjectURL(blob);
+link.download = `Factura_${numeroFactura}.txt`;
+link.click();
+
+
+// JSON COMPLETO
+let facturaJSON = {
+
+factura: numeroFactura,
+fecha: fechaTexto,
+hora: horaTexto,
+
+productos,
+
+totales: {
+subtotal,
+iva: ivaTotal,
+total: totalGeneral,
+totalCompraGeneral,
+totalVentaGeneral,
+gananciaTotal
+},
+
+pago: {
+efectivo,
+cambio
+}
+
+};
+
+// EXPORTAR JSON
+let blobJSON = new Blob([JSON.stringify(facturaJSON, null, 2)], {
+type: "application/json"
+});
+
+let linkJSON = document.createElement("a");
+linkJSON.href = URL.createObjectURL(blobJSON);
+linkJSON.download = `Factura_${numeroFactura}.json`;
+linkJSON.click();
+
+numeroFactura++;
+localStorage.setItem("numeroFactura", numeroFactura);
+
+alert("Factura exportada correctamente");
+
+}
+
