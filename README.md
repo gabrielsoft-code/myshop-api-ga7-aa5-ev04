@@ -1,16 +1,83 @@
-# React + Vite
+My Shop – Sistema de Facturación e Inventario
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Descripción
 
-Currently, two official plugins are available:
+My Shop es un proyecto de software orientado a la gestión de productos, facturación e inventario. Para esta evidencia se implementó un backend mediante Node.js y Express, con una API REST para administrar los productos.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Tecnologías utilizadas
 
-## React Compiler
+React
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+JavaScript
 
-## Expanding the ESLint configuration
+Vite
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Node.js
+
+Express
+
+Postman
+
+JSON
+
+Estructura del backend
+
+controllers: controladores de productos.
+
+data: almacenamiento de información en productos.json.
+
+routes: definición de rutas de la API.
+
+services: gestión de lectura y escritura de datos.
+
+Endpoints
+
+Método
+
+Ruta
+
+Funcionalidad
+
+GET
+
+/api/productos
+
+Consultar productos
+
+POST
+
+/api/productos
+
+Registrar productos
+
+PUT
+
+/api/productos/:id
+
+Actualizar productos
+
+DELETE
+
+/api/productos/:id
+
+Eliminar productos
+
+Ejecución del proyecto
+
+Instalar dependencias:
+
+npm install
+
+Iniciar el servidor backend:
+
+node backend/server.js
+
+Servidor local:
+
+http://localhost:3000
+
+Evidencia
+
+GA7-220501096-AA5-EV04 – API del proyecto.
+
+SENA – Análisis y Desarrollo de Software.
